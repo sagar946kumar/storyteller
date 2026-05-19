@@ -175,7 +175,16 @@ export default function App() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+      if (!response.ok) {
+        let errorMsg = `API Error: ${response.statusText || 'Internal Server Error'}`;
+        try {
+          const errData = await response.json();
+          if (errData && errData.detail) {
+            errorMsg = `API Error: ${errData.detail}`;
+          }
+        } catch (_) {}
+        throw new Error(errorMsg);
+      }
 
       const data = await response.json();
       setStory(data);

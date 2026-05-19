@@ -6,8 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from fastapi import FastAPI
-from fastapi import Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from story_engine.core.engine import StoryEngine
@@ -89,10 +88,14 @@ def create_story(story_input: StoryInput) -> StoryRun:
     Returns:
         A StoryRun containing generated scenes and metadata.
     """
-    logger.info("story_request topic=%r age_group=%s genre=%s", story_input.topic, story_input.age_group, story_input.genre)
-    run = engine.create_story(story_input)
-    logger.info("story_created topic=%r scenes=%s story_words=%s", story_input.topic, len(run.scenes), len(run.story_text.split()))
-    return run
+    try:
+        logger.info("story_request topic=%r age_group=%s genre=%s", story_input.topic, story_input.age_group, story_input.genre)
+        run = engine.create_story(story_input)
+        logger.info("story_created topic=%r scenes=%s story_words=%s", story_input.topic, len(run.scenes), len(run.story_text.split()))
+        return run
+    except Exception as e:
+        logger.exception("Failed to generate story")
+        raise HTTPException(status_code=500, detail=str(e))
 
 # Serve the React frontend in production
 import os
