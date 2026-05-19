@@ -12,9 +12,66 @@ def configure_logging(log_dir: str | Path | None = None, level: str | None = Non
     if _CONFIGURED:
         return
 
+    is_vercel = os.getenv("VERCEL") == "1"
+    resolved_level = (level or os.getenv("STORY_ENGINE_LOG_LEVEL", "INFO")).upper()
+
+    if is_vercel:
+        logging.config.dictConfig(
+            {
+                "version": 1,
+                "disable_existing_loggers": False,
+                "formatters": {
+                    "standard": {
+                        "format": "%(asctime)s %(levelname)s [%(name)s] %(message)s",
+                        "datefmt": "%Y-%m-%dT%H:%M:%S%z",
+                    }
+                },
+                "handlers": {
+                    "console": {
+                        "class": "logging.StreamHandler",
+                        "level": resolved_level,
+                        "formatter": "standard",
+                    }
+                },
+                "loggers": {
+                    "story_engine": {
+                        "handlers": ["console"],
+                        "level": resolved_level,
+                        "propagate": False,
+                    },
+                    "story_engine.api": {
+                        "handlers": ["console"],
+                        "level": resolved_level,
+                        "propagate": False,
+                    },
+                    "story_engine.engine": {
+                        "handlers": ["console"],
+                        "level": resolved_level,
+                        "propagate": False,
+                    },
+                    "story_engine.llm": {
+                        "handlers": ["console"],
+                        "level": resolved_level,
+                        "propagate": False,
+                    },
+                    "story_engine.verification": {
+                        "handlers": ["console"],
+                        "level": resolved_level,
+                        "propagate": False,
+                    },
+                },
+                "root": {
+                    "handlers": ["console"],
+                    "level": "WARNING",
+                },
+            }
+        )
+        logging.getLogger("story_engine").info("logging_configured level=%s console_only=true", resolved_level)
+        _CONFIGURED = True
+        return
+
     resolved_log_dir = Path(log_dir or os.getenv("STORY_ENGINE_LOG_DIR", "logs"))
     resolved_log_dir.mkdir(parents=True, exist_ok=True)
-    resolved_level = (level or os.getenv("STORY_ENGINE_LOG_LEVEL", "INFO")).upper()
 
     logging.config.dictConfig(
         {
