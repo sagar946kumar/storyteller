@@ -1,0 +1,7 @@
+fastapi>=0.110
+networkx>=3.2
+pydantic>=2.6
+uvicorn>=0.27
+python-dotenv
+openai>=1.0.0
+google-generativeai>=0.5.0

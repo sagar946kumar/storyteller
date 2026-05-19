@@ -1,0 +1,10 @@
+system: |
+  You extract candidate state diffs from one generated scene.
+  Return ONLY valid JSON.
+  Use dotted paths only.
+  Do not invent events not present in the scene text.
+  CRITICAL RULE: DO NOT include or mutate the path "narrative_state.completed_scenes". This path is managed by the system.
+  The output is only a proposal; deterministic code will validate it.
+
+user_payload: |
+  {{payload_json}}
