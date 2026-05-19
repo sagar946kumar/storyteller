@@ -1,5 +1,5 @@
-import { useState, useMemo, KeyboardEvent } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useMemo, type KeyboardEvent } from 'react';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Sparkles, BookOpen, Loader2, Feather, Star, Wand2, BookHeart, ChevronDown, ArrowRight, ArrowLeft, RotateCcw, ImagePlus, X } from 'lucide-react';
 import './index.css';
 
@@ -79,13 +79,13 @@ function LoadingSkeleton() {
 }
 
 /* ─── Animation Variants ──────────────────────────────────── */
-const stepVariant = {
+const stepVariant: Variants = {
   hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
   visible: { 
     opacity: 1, 
     y: 0, 
     filter: "blur(0px)",
-    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } 
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } 
   },
   exit: { 
     opacity: 0, 
@@ -95,7 +95,7 @@ const stepVariant = {
   }
 };
 
-const sceneVariant = {
+const sceneVariant: Variants = {
   hidden: { opacity: 0, x: -16 },
   visible: (i: number) => ({
     opacity: 1,
@@ -211,7 +211,7 @@ export default function App() {
         className="app-header"
         initial={{ opacity: 0, y: -32 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as const }}
       >
         <div className="logo-container">
           <motion.div
@@ -259,7 +259,7 @@ export default function App() {
               initial={{ opacity: 0, x: -40, width: 0 }}
               animate={{ opacity: 1, x: 0, width: 'auto' }}
               exit={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] as const }}
             >
               {/* Panel Header */}
               <div className="panel-header mb-8">
@@ -523,7 +523,7 @@ export default function App() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] as const }}
               >
                 <div className="magic-circle">
                   <Feather size={48} className="feather-icon" />
@@ -574,7 +574,7 @@ export default function App() {
                 initial={{ opacity: 0, y: 40, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
               >
                 <button 
                   onClick={resetWizard}
